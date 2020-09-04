@@ -12,4 +12,6 @@ function encodeRFC5987ValueChars(str) {
       replace(/%(?:7C|60|5E)/g, unescape);
     }
     res.set('Content-Disposition', "attachment; filename*=utf-8" + encodeRFC5987ValueChars(file.filename) + "\"");
+// 如果是 "视频、音频" 文件，播放无法快进时，加上：
+res.set('Accept-Ranges', 'bytes');
 
