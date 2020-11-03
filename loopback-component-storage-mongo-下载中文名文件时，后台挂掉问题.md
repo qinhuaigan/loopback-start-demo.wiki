@@ -1,6 +1,8 @@
 进入 "node_modules > loopback-component-storage-mongo > lib"，打开 "index.js" 文件，在 "232行" 处，
 注释掉 "res.set('Content-Disposition', "attachment; filename=\"" + file.filename + "\"");" 
 加上：
+res.attachment(file.filename);
+或
 function encodeRFC5987ValueChars(str) {
       return encodeURIComponent(str).
       // Note that although RFC3986 reserves "!", RFC5987 does not,
